@@ -23,6 +23,11 @@
                     <img src="assets/images/mapa-btn.jpg" alt="MAPA – Gdzie działała historia?">
                 </button>
 
+                <!-- Przycisk PRAWDA CZY FAŁSZ z dedykowaną grafiką -->
+                <button class="menu-card interactive-btn image-btn" id="btn-true-false" aria-label="PRAWDA CZY FAŁSZ - Rozstrzygnij fakty">
+                    <img src="assets/images/prawda.jpg" alt="PRAWDA CZY FAŁSZ – Rozstrzygnij fakty">
+                </button>   
+
             </main>
         </div>
     </div>
@@ -63,6 +68,61 @@
                     <div class="results-buttons">
                         <button class="action-btn" id="retry-btn">Spróbuj ponownie</button>
                         <button class="secondary-btn" id="results-home-btn">Powrót do strony głównej</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EKRAN PRAWDA CZY FAŁSZ -->
+    <div id="tf-screen" class="screen">
+        <div class="hero-overlay content-overlay">
+            <div class="content-container">
+                <div class="top-nav-bar">
+                    <button class="back-btn" id="tf-back">← Powrót do strony głównej</button>
+                    <div class="progress-indicator" id="tf-progress-indicator">Pytanie 1 z 10</div>
+                </div>
+
+                <div class="quiz-card tf-card">
+                    <div class="tf-badge" id="tf-status-badge">Bez limitu czasu</div>
+                    <h2 id="tf-question-text">Treść stwierdzenia</h2>
+
+                    <div class="tf-options-container" id="tf-options-container">
+                        <button type="button" class="tf-btn tf-btn-true" id="tf-btn-true" data-answer="true">
+                            <span class="tf-symbol" aria-hidden="true">✓</span>
+                            <span class="tf-label">PRAWDA</span>
+                        </button>
+                        <button type="button" class="tf-btn tf-btn-false" id="tf-btn-false" data-answer="false">
+                            <span class="tf-symbol" aria-hidden="true">✕</span>
+                            <span class="tf-label">FAŁSZ</span>
+                        </button>
+                    </div>
+
+                    <div class="explanation-box hidden" id="tf-explanation-box">
+                        <h4 id="tf-verdict-heading">Wyjaśnienie:</h4>
+                        <p id="tf-explanation-text"></p>
+                    </div>
+
+                    <button type="button" class="action-btn hidden" id="tf-next-question-btn">Następne pytanie</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EKRAN WYNIKÓW PRAWDA CZY FAŁSZ -->
+    <div id="tf-results-screen" class="screen">
+        <div class="hero-overlay content-overlay">
+            <div class="content-container">
+                <div class="results-card">
+                    <h2>Podsumowanie – Prawda czy fałsz</h2>
+                    <p class="result-message" id="tf-result-message">Ukończyłeś rundę „Prawda czy fałsz”!</p>
+                    <div class="score-display">
+                        <span id="tf-score-number">0</span> / <span id="tf-total-questions-num">10</span>
+                        <div id="tf-score-percentage" class="percentage">0%</div>
+                    </div>
+                    <div class="results-buttons">
+                        <button type="button" class="action-btn" id="tf-retry-btn">Zagraj ponownie (nowe 15 pytań)</button>
+                        <button type="button" class="secondary-btn" id="tf-home-btn">Powrót do strony głównej</button>
                     </div>
                 </div>
             </div>
