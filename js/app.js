@@ -6,16 +6,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const tfScreen = document.getElementById('tf-screen');
     const tfResultsScreen = document.getElementById('tf-results-screen');
     const mapScreen = document.getElementById('map-screen');
+    const audioScreen = document.getElementById('audio-screen');
 
     // Przyciski nawigacyjne ekranu głównego
     const btnQuiz = document.getElementById('btn-quiz');
     const btnTrueFalse = document.getElementById('btn-true-false');
     const btnMap = document.getElementById('btn-map');
+    const btnAudio = document.getElementById('btn-audio');
 
-    // Przyciski powrotu (klasyczny quiz i mapa)
+    // Przyciski powrotu (klasyczny quiz, mapa i audio)
     const quizBack = document.getElementById('quiz-back');
     const resultsHomeBtn = document.getElementById('results-home-btn');
     const mapBack = document.getElementById('map-back');
+    const audioBack = document.getElementById('audio-back-btn');
     const retryBtn = document.getElementById('retry-btn');
 
     // Elementy klasycznego quizu
@@ -52,6 +55,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Odtwarzacz wideo
     const localVideo = document.getElementById('local-video');
 
+    // Odtwarzacz dźwięku
+    const mainAudio = document.getElementById('main-audio');
+    const audioToggleBtn = document.getElementById('audio-toggle-btn');
+    const audioRestartBtn = document.getElementById('audio-restart-btn');
+    const audioStatus = document.getElementById('audio-status');
+
     // Zmienne stanu – klasyczny quiz
     let currentQuestionIndex = 0;
     let score = 0;
@@ -64,6 +73,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let tfScore = 0;
     let tfAnswered = false;
 
+    // Zatrzymanie i reset odtwarzacza audio
+    function stopAudio() {
+        if (!mainAudio) return;
+        mainAudio.pause();
+        mainAudio.currentTime = 0;
+        if (audioToggleBtn) {
+            audioToggleBtn.textContent = '▶ Odtwórz';
+        }
+        if (audioStatus) {
+            audioStatus.textContent = 'Gotowe do odtworzenia';
+        }
+    }
+
     // Funkcja przełączania ekranów
     function showScreen(screen) {
         if (!screen) return;
@@ -74,6 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (screen !== mapScreen && localVideo) {
             localVideo.pause();
             localVideo.currentTime = 0;
+        }
+
+        // Jeśli wychodzimy z ekranu odsłuchu, zatrzymaj dźwięk
+        if (screen !== audioScreen) {
+            stopAudio();
         }
     }
 
@@ -110,6 +137,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    if (btnAudio) {
+        btnAudio.addEventListener('click', () => {
+            stopAudio();
+            showScreen(audioScreen);
+        });
+    }
+
     if (quizBack) quizBack.addEventListener('click', () => showScreen(mainScreen));
     if (resultsHomeBtn) resultsHomeBtn.addEventListener('click', () => showScreen(mainScreen));
     if (tfBackBtn) tfBackBtn.addEventListener('click', () => showScreen(mainScreen));
@@ -122,6 +156,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 localVideo.currentTime = 0;
             }
             showScreen(mainScreen);
+        });
+    }
+
+    if (audioBack) {
+        audioBack.addEventListener('click', () => {
+            stopAudio();
+            showScreen(mainScreen);
+        });
+    }
+
+    // ==========================================
+    // OBSŁUGA ODTWARZACZA DŹWIĘKU
+    // ==========================================
+    if (audioToggleBtn && mainAudio) {
+        audioToggleBtn.addEventListener('click', () => {
+            if (mainAudio.paused) {
+                mainAudio.play().then(() => {
+                    audioToggleBtn.textContent = '⏸ Wstrzymaj';
+                    if (audioStatus) audioStatus.textContent = 'Trwa odtwarzanie...';
+                }).catch(() => {
+                    if (audioStatus) audioStatus.textContent = 'Nie udało się odtworzyć pliku dźwiękowego.';
+                });
+            } else {
+                mainAudio.pause();
+                audioToggleBtn.textContent = '▶ Wznów';
+                if (audioStatus) audioStatus.textContent = 'Wstrzymano';
+            }
+        });
+
+        mainAudio.addEventListener('ended', () => {
+            audioToggleBtn.textContent = '▶ Odtwórz ponownie';
+            if (audioStatus) audioStatus.textContent = 'Odtwarzanie zakończone';
+        });
+
+        mainAudio.addEventListener('error', () => {
+            if (audioStatus) {
+                audioStatus.textContent = 'Brak pliku audio lub nieobsługiwany format.';
+            }
+        });
+    }
+
+    if (audioRestartBtn && mainAudio) {
+        audioRestartBtn.addEventListener('click', () => {
+            mainAudio.currentTime = 0;
+            mainAudio.play().then(() => {
+                if (audioToggleBtn) audioToggleBtn.textContent = '⏸ Wstrzymaj';
+                if (audioStatus) audioStatus.textContent = 'Odtwarzanie od początku...';
+            }).catch(() => {
+                if (audioStatus) audioStatus.textContent = 'Nie udało się odtworzyć pliku dźwiękowego.';
+            });
         });
     }
 
@@ -139,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const q = quizData[currentQuestionIndex];
         progressIndicator.textContent = `Pytanie ${currentQuestionIndex + 1} z ${quizData.length}`;
         questionText.textContent = q.question;
-        
+
         optionsContainer.innerHTML = '';
         explanationBox.classList.add('hidden');
         nextQuestionBtn.classList.add('hidden');

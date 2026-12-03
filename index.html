@@ -26,7 +26,12 @@
                 <!-- Przycisk PRAWDA CZY FAŁSZ z dedykowaną grafiką -->
                 <button class="menu-card interactive-btn image-btn" id="btn-true-false" aria-label="PRAWDA CZY FAŁSZ - Rozstrzygnij fakty">
                     <img src="assets/images/prawda.jpg" alt="PRAWDA CZY FAŁSZ – Rozstrzygnij fakty">
-                </button>   
+                </button>
+
+                <!-- Przycisk GLOS z dedykowaną grafiką -->
+                <button type="button" class="menu-card image-btn interactive-btn" id="btn-audio" aria-label="Odsłuch głosu marszałka">
+                    <img src="assets/images/audio-btn.jpg" alt="Odsłuch głosu marszałka" />
+                </button>
 
             </main>
         </div>
@@ -147,6 +152,31 @@
             </div>
         </div>
     </div>
+    <!-- EKRAN DZWIĘKU -->
+    <section id="audio-screen" class="screen">
+        <div class="hero-overlay content-overlay">
+            <div class="content-container">
+                <div class="top-nav-bar">
+                    <button type="button" class="back-btn" id="audio-back-btn">← Strona główna</button>
+                    <span class="progress-indicator">ODSŁUCH</span>
+                </div>
+
+                <div class="quiz-card audio-card">
+                    <h2>Nagranie dźwiękowe</h2>
+                    <p class="audio-description">Dotknij przycisku, aby odtworzyć lub wstrzymać plik dźwiękowy.</p>
+
+                    <audio id="main-audio" preload="metadata" src="assets/audio/nagranie.mp3"></audio>
+
+                    <div class="audio-controls">
+                        <button type="button" class="action-btn" id="audio-toggle-btn">▶ Odtwórz</button>
+                        <button type="button" class="secondary-btn" id="audio-restart-btn">↺ Od początku</button>
+                    </div>
+
+                    <div class="audio-status" id="audio-status">Gotowe do odtworzenia</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script src="js/quiz-data.js"></script>
     <script src="js/app.js"></script>
